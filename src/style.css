@@ -159,11 +159,39 @@ footer {
 .linkrow {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: .35rem 0;
   margin-bottom: 1.25rem;
 }
 
 .linkrow a { white-space: nowrap; }
+
+.linkrow a[href^="mailto:"] {
+  display: inline-flex;
+  align-items: center;
+  gap: .55em;
+  padding: .3em .7em;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: var(--accent-bg);
+  font-weight: 700;
+  transition: border-color .15s ease, transform .15s ease;
+}
+
+.linkrow a[href^="mailto:"]::after {
+  content: "↗";
+  font-weight: 400;
+}
+
+.linkrow a[href^="mailto:"]:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .linkrow a[href^="mailto:"] { transition: none; }
+  .linkrow a[href^="mailto:"]:hover { transform: none; }
+}
 
 .linkrow .sep {
   color: var(--mark);
